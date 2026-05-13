@@ -1,0 +1,23 @@
+<launch>
+<arg name="serial_no" default="347622072588"/>
+<arg name="tf_prefix" default="high_camera"/>
+
+<group ns="high_camera">
+<include file="$(find realsense2_camera)/launch/rs_camera.launch">
+<arg name="serial_no" value="$(arg serial_no)"/>
+<arg name="tf_prefix" value="$(arg tf_prefix)"/>
+<arg name="enable_depth" value="false"/>
+<arg name="enable_infra1" value="false"/>
+<arg name="enable_infra2" value="false"/>
+<arg name="enable_accel" value="false"/>
+<arg name="enable_gyro" value="false"/>
+<arg name="align_depth" value="false"/>
+<arg name="filters" value=""/>
+
+<arg name="color_width" value="640"/>
+<arg name="color_height" value="480"/>
+<arg name="color_fps" value="15"/>
+
+</include>
+</group>
+</launch>

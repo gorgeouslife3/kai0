@@ -1,0 +1,47 @@
+# Galaxea R1 Data Collection — Client Configuration
+# Copy this file and adjust values for your setup.
+
+# Task metadata — embedded in the saved dataset
+task:
+  name: "r1_demo"          # dataset name / folder name on disk
+  prompt: "fold the garment"  # language instruction for the policy (optional)
+
+# Data collection parameters
+collection:
+  save_dir: "/home/nvidia/r1_data"       # local save root (HDF5 + videos live here)
+  frame_rate: 30                          # recording FPS
+  max_timesteps: 100000                   # safety limit (frames per episode)
+  export_video: true                      # export per-camera MP4 videos
+  video_fps: 30
+  video_codec: "libx264"                  # libx264 | libx265 | libsvtav1
+  video_quality: 23                       # CRF (lower = higher quality)
+  start_episode: 0                        # starting episode index (auto-increments)
+
+# ROS 1 interfaces — match your R1 camera / HDAS topic names
+ros:
+  image_transport: "compressed"           # compressed | raw
+  max_queue_size: 2000
+  prefer_separate_gripper_feedback: true  # use /hdas/feedback_gripper_* topics for gripper state
+  use_robot_base: false                   # set true if you have a mobile base
+  topics:
+    # Cameras (3 views — head / left wrist / right wrist)
+    img_front: "/hdas/camera_head/left_raw/image_raw_color/compressed"
+    img_left:  "/hdas/camera_wrist_left/color/image_raw/compressed"
+    img_right: "/hdas/camera_wrist_right/color/image_raw/compressed"
+
+    # HDAS joint feedback (14-D = 7 left + 7 right)
+    arm_left_feedback:  "/hdas/feedback_arm_left"
+    arm_right_feedback: "/hdas/feedback_arm_right"
+    gripper_left_feedback:  "/hdas/feedback_gripper_left"
+    gripper_right_feedback: "/hdas/feedback_gripper_right"
+
+    # Mobile base (only used if use_robot_base: true)
+    robot_base: "/odom_raw"
+
+# 5090 server connection — for automatic upload
+server:
+  host: "192.168.1.100"           # 5090 server IP
+  user: "nvidia"                  # SSH user on server
+  data_dir: "/home/nvidia/r1_data"  # data landing dir on server
+  auto_upload: false              # auto rsync after each save
+  upload_script: "upload_to_server.sh"  # relative path to upload script

@@ -7,12 +7,13 @@ This directory contains deployment and inference code for running trained OpenPi
 
 Details and script options (e.g. `--rtc_mode`, `--smooth_method`) are in the platform READMEs below.
 
-Two robot platforms are supported:
+Three robot platforms are supported:
 
 | Robot | Stack | Description |
 |-------|--------|-------------|
 | **Agilex** | ROS Noetic, Piper arms, RealSense cameras | Dual-arm bimanual manipulation (e.g. cloth folding). OpenPi client; optional temporal smoothing / ensembling. See [agilex/README.md](agilex/README.md). |
 | **ARX** | ROS 2, ARX X5 arms | Dual-arm manipulation (e.g. hang cloth). **RTC** and **temporal chunk-wise smoothing** (sync, async, ensembling). See [arx/README.md](arx/README.md). |
+| **Galaxea R1 Lite** | ROS 1 Noetic, HDAS + mobiman | R1 Lite / Stardust R1 dual-arm garment manipulation with OpenPi websocket inference and temporal smoothing. See [galaxea/README.md](galaxea/README.md). |
 
 ---
 
@@ -45,3 +46,4 @@ Default port is `8000`. The server binds to `0.0.0.0` so the industrial PC can c
 
 - **Agilex:** [agilex/README.md](agilex/README.md) — Piper SDK ref, setup, serve_policy + inference flow, prompt / AWBC.  
 - **ARX:** [arx/README.md](arx/README.md) — **RTC** and **temporal chunk-wise smoothing** scripts, device setup, inference flow, data collection.
+- **Galaxea R1 Lite:** [galaxea/README.md](galaxea/README.md) — R1 Lite / Stardust R1 ROS1 HDAS + mobiman inference flow.

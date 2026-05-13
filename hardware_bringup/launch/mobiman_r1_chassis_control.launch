@@ -1,0 +1,15 @@
+<launch>
+  <!-- Start chassis control and R1 end-effector pose publisher. -->
+  <node pkg="mobiman" type="chassis_control_node" name="chassis_control_node" output="screen">
+        <param name="current_motor_topic_name" value="/hdas/feedback_chassis"/>
+        <param name="chassis_control_topic_name" value="/motion_target/target_speed_chassis"/>
+        <param name="motor_command_topic_name" value="/motion_control/control_chassis"/>
+        <param name="breaking_topic_name" value='/motion_target/brake_mode' />
+  </node>  
+  <arg name="urdfFile" value="/home/nvidia/kai0/hardware_bringup/urdf/R1/urdf/r1_v2_1_0.urdf" />
+  <node pkg="mobiman" type="r1_eepose_pub_node" name="r1_eepose_pub_node" output="screen">
+      <param name="urdfFile" value="$(arg urdfFile)"/>
+  </node>
+
+
+</launch>

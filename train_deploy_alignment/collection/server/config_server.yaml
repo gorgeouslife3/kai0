@@ -1,0 +1,35 @@
+# Galaxea R1 Data Collection — Server Configuration (5090)
+# This config controls the server-side data watcher and HDF5 → LeRobot converter.
+
+# Incoming data directories (synced from Jetson via rsync)
+data:
+  data_dir: "/home/nvidia/r1_data"          # root where rsync deposits data
+  repo_ids: []                               # subdir names to convert; empty = auto-scan data_dir
+  save_dir: "/home/nvidia/lerobot_data"     # LeRobot dataset output root
+  save_repoid: "r1_demo_lerobot"            # output dataset repo_id (suffix added automatically)
+  camera_names:
+    - "cam_high"
+    - "cam_left_wrist"
+    - "cam_right_wrist"
+
+# Task metadata
+task:
+  prompt: "fold the garment"                # task instruction embedded in LeRobot dataset
+
+# Episode validation
+validation:
+  skip_invalid: true                         # skip episodes with missing/corrupt data
+
+# HDF5 → LeRobot conversion settings
+conversion:
+  max_workers: 8                             # parallel workers for video encoding
+  overwrite: false                           # overwrite existing LeRobot datasets
+  features_json: ""                          # path to features.json (blank = use default from data_augment/)
+
+# Watcher / polling mode (--watch)
+watch:
+  interval_seconds: 30                       # how often to scan for new episodes
+
+# State tracking (tracks which episodes have been processed)
+state:
+  state_file: ".converter_state.json"        # relative to this config directory
